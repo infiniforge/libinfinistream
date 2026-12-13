@@ -2,10 +2,9 @@
 
 ## Reproducible standalone build
 
-Install JDK 17 or 21, Python 3, Android SDK platform 36/build tools 35.0.0,
-and (for JNI modules) NDK 27.2.12479018/CMake 3.22.1. Set `ANDROID_HOME` or
-this checkout's untracked `local.properties`. The checked-in Gradle 9.7.1 wrapper
-is verified by its distribution SHA-256.
+Install JDK 17 or 21 and Python 3. This library's source modules are JVM-only;
+Android SDK/NDK/CMake are not required for its standalone build. The checked-in
+Gradle 9.7.1 wrapper is verified by its distribution SHA-256.
 
 ```sh
 python3 scripts/fetch-dependencies.py
@@ -44,13 +43,14 @@ Tests exercise independent cursors, EOF/short reads, cancellation, errors, owner
 large sparse positional access, signature ambiguity, bounded probing, replay,
 metadata negotiation/capability loss, cycles, cardinality and push backpressure.
 This JVM artifact supports JVM hosts; native iOS bindings are not provided.
-Original-code licensing is pending owner selection: see LICENSE.md.
+Original project code is MIT licensed; see [LICENSE.md](LICENSE.md).
 
 Sequential JVM wrappers normalize capabilities/ownership from their demonstrated interfaces, so supplied hints cannot accidentally advertise positional writes or seeking. File factories advertise reopening; individual open file handles advertise their own read/positional capabilities. All consumer/source errors remain errors, including invalid EOF values.
 
 `StreamMetadataCarrier` keeps provenance and warnings across the ByteSource-to-InputStream compatibility adapter. Wrapping that stream back into InputStreamSource inherits the snapshot while recalculating sequential capabilities and ownership. Metadata derivation reads one immutable snapshot per operation rather than combining fields from different updates.
 
-The current standalone build has 26 passing cases. Eight shared-positional cases cover independent borrowed cursors, one-snapshot metadata, bounded EOF/short reads, unsupported construction, invalid results/errors, owner/view closure, interruption and serialized provider access.
+A recorded standalone check passed 26 cases; this is revision-specific evidence,
+not a new test run in the documentation audit. Eight shared-positional cases cover independent borrowed cursors, one-snapshot metadata, bounded EOF/short reads, unsupported construction, invalid results/errors, owner/view closure, interruption and serialized provider access.
 
 ## Bounded transfer and materialization
 
@@ -63,3 +63,5 @@ publication policy. Copy does not flush or close borrowed endpoints.
 `readBytes(source, maxBytes)` explicitly materializes under a mandatory budget;
 exact-limit and empty inputs succeed, oversized inputs fail without returning a
 truncated document. Neither helper promises transport-level interruption.
+
+[Documentation index](docs/README.md) · [Development guidance](AGENTS.md) · [License](LICENSE.md).
