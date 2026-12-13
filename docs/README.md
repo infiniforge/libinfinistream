@@ -12,3 +12,4 @@ Portable byte-stream, positional I/O, resource, metadata, and processing contrac
 
 - [README.md](../README.md) — public API overview, build instructions, and supported boundary.
 - [CAPABILITIES.md](../CAPABILITIES.md) — runtime capability registration and discovery contract.
+- [Original-code license scope](../LICENSE.md).
