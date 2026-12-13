@@ -2,10 +2,9 @@
 
 ## Reproducible standalone build
 
-Install JDK 17 or 21, Python 3, Android SDK platform 36/build tools 35.0.0,
-and (for JNI modules) NDK 27.2.12479018/CMake 3.22.1. Set `ANDROID_HOME` or
-this checkout's untracked `local.properties`. The checked-in Gradle 9.7.1 wrapper
-is verified by its distribution SHA-256.
+Install JDK 17 or 21 and Python 3. This revision's source modules are JVM-only;
+Android SDK/NDK/CMake are not required for its standalone build. The checked-in
+Gradle wrapper is verified by its distribution SHA-256.
 
 ```sh
 python3 scripts/fetch-dependencies.py
